@@ -4,7 +4,7 @@ It does not open any threads but it does use _lock_ object.
 
 **Typical usage scenario:**
 
-Scenario #1
+**Scenario #1**
 
 You have a custom Cache mechanism that you implemented in your MVC .NET web site. You want to know how efficient is your cache and the best metric for this is Hit/Miss rate.
 Ways to resolve it : 
@@ -20,7 +20,7 @@ Cache Hit      400 (40%)
 Cache Miss     600 (60%)
 
 
-Scenario #2
+**Scenario #2**
 
 You want to know how long it take to execute some frequently called queries in your application as you made some SQL code optimization and want to produce a benchmark of your performance.
 You could write to log file the duration it took to execute a query. But in production or even load test enviroment you would not be allowed to use this log level. And once again the output would require some post processing to see if on average there is significant speed improvement.
@@ -29,9 +29,15 @@ Using LogAggregator you can call LogData method pass key, value and numeric valu
 Example report in such case:
 
 QueryPerformance -------------------------------------
+
 Query1     20 50%,  [Stats: 20 calls, first 22, last 17, average 21 ,max 22, min 14]
+
 Query2     20 50%,  [Stats: 20 calls, first 202, last 133, average 199 ,max 202, min 122]
 
+
+PLEASE NOTE
+
+There might be a case where last log entries will be lost in case your application reaches its end before LogAggregator reached it threshold. If it is important to make sure that the last batch is not missed LogAggregator has a Flush function that can be called to make sure all the contained data is persisted to the log target file. 
 
 
 
