@@ -37,7 +37,7 @@ Query2     20 50%,  [Stats: 20 calls, first 202, last 133, average 199 ,max 202,
 
 PLEASE NOTE
 
-There might be a case where last log entries will be lost in case your application reaches its end before LogAggregator reached it threshold. If it is important to make sure that the last batch is not missed LogAggregator has a Flush function that can be called to make sure all the contained data is persisted to the log target file. 
+There might be a case where last log entries will be lost in case your application reaches its end before LogAggregator reached its flush threshold . If it is important to make sure that the last batch is not missed LogAggregator has a _Flush _method that can be called to make sure all the contained data is persisted to the log target file. 
 
 
 
