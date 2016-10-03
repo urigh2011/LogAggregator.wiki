@@ -4,4 +4,4 @@ Welcome to the LogAggregator wiki!
 
 Nuget package installation:
 
-_Install-Package LogAggregator_
+_Install-Package **LogAggregator**_
