@@ -10,8 +10,8 @@ You have a custom Cache mechanism that you implemented in your MVC .NET web site
 Ways to resolve it : 
 
 One option is to have Debug level print to file that you can look and see how many times it was hit or missed. Number of drawbacks: in production environment it would not be recommended to put low Log treshhold as it might affect performance and problem number two is that highly like that number of log entries would be high and it basically make them unusable.
-Log Aggregator offers you a very simple solution. Each time you want to log eather Hit or Miss call LogAggregator _LogData _ method and it will record and keep track of number of occurrences of the value i.e 'Cache Hit' and at the time it reaches treshhold it will write to log4net interface you passed a summary of the Cache hits/misses entries passed.
-Example report given (treshhold of 1000 entries) would be:
+Log Aggregator offers you a very simple solution. Each time you want to log either Hit or Miss call LogAggregator _LogData _ method and it will record and keep track of number of occurrences of the value i.e 'Cache Hit' and at the time it reaches threshold it will write to log4net interface you passed a summary of the Cache hits/misses entries passed.
+Example report given (threshold of 1000 entries) would be:
 
 Cache ------------------------------------
 
@@ -23,7 +23,7 @@ Cache Miss     600 (60%)
 **Scenario #2**
 
 You want to know how long it take to execute some frequently called queries in your application as you made some SQL code optimization and want to produce a benchmark of your performance.
-You could write to log file the duration it took to execute a query. But in production or even load test enviroment you would not be allowed to use this log level. And once again the output would require some post processing to see if on average there is significant speed improvement.
+You could write to log file the duration it took to execute a query. But in production or even load test environment you would not be allowed to use this log level. And once again the output would require some post processing to see if on average there is significant speed improvement.
 Using LogAggregator you can call LogData method pass key, value and numeric value of the time it took to execute the query and once the log entry threshold is reached you would get a report. In the following sample report we assume that there were 40 query calls - 20 out of which to Query1 and 20 Query 2. And the time it took to execute first Query1 call was 22 milliseconds, last 17 and on average it took 21 milliseconds per this query.
 
 Example report in such case:
